@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>برنامه تمرینی الین</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff4f1;--card:#fff;--ink:#2a1630;--mut:#7a6682;--pink:#ee4d86;--lilac:#7c5cf0;--mint:#14a47a;--line:#f0dde4;--grad:linear-gradient(100deg,#ee4d86,#7c5cf0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#170d1d;--card:#241431;--ink:#fbeef3;--mut:#b49fbe;--pink:#ff7aa8;--lilac:#b69cff;--mint:#7ee2b8;--line:#3a2449;--grad:linear-gradient(100deg,#ff7aa8,#9b7cff)}}
+:root[data-theme="dark"]{--bg:#170d1d;--card:#241431;--ink:#fbeef3;--mut:#b49fbe;--pink:#ff7aa8;--lilac:#b69cff;--mint:#7ee2b8;--line:#3a2449;--grad:linear-gradient(100deg,#ff7aa8,#9b7cff)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Vazirmatn",Tahoma,system-ui,sans-serif;line-height:1.8;padding:env(safe-area-inset-top,0) 0 130px;transition:background .3s}
+.wrap{max-width:680px;margin:auto;padding:0 16px}
+.top{display:flex;justify-content:space-between;align-items:center;padding-top:14px;color:var(--mut);font-size:.9rem}
+.ic{border:1px solid var(--line);background:var(--card);color:var(--ink);width:38px;height:38px;border-radius:50%;font-size:1.05rem;cursor:pointer}
+.hero{display:flex;align-items:center;gap:18px;padding:14px 0 14px}
+.hero svg{width:112px;flex:none;filter:drop-shadow(0 10px 24px color-mix(in srgb,var(--pink) 40%,transparent))}
+h1{font-size:2rem;font-weight:900;line-height:1.3;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);font-size:.9rem}
+.pct{font-weight:800;margin-top:6px}
+.msg{color:var(--mut);font-size:.85rem}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px;flex:1;min-width:150px}
+.seg button{flex:1;border:0;background:none;color:var(--mut);font:inherit;font-weight:600;font-size:.88rem;padding:6px;border-radius:10px;cursor:pointer}
+.seg button.on{background:var(--grad);color:#fff}
+.days{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 12px;scrollbar-width:none}
+.day{flex:none;min-width:76px;text-align:center;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:18px;padding:8px 10px;font:inherit;cursor:pointer;position:relative}
+.day b{display:block;font-size:.95rem}.day small{color:var(--mut);font-size:.7rem}
+.day.on{border-color:var(--pink);box-shadow:0 0 0 2px var(--pink) inset}
+.day.today b::after{content:" •";color:var(--pink)}
+.day.full::after{content:"✓";position:absolute;top:-6px;left:-4px;background:var(--mint);color:#032;border-radius:50%;width:20px;height:20px;font-size:.75rem;line-height:20px;font-weight:900}
+h2{font-size:1.4rem;font-weight:900}
+.focus{color:var(--mut);font-size:.9rem;margin-bottom:10px}
+details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 14px;margin-bottom:10px;font-size:.88rem}
+summary{cursor:pointer;font-weight:700}
+details ul{margin:6px 18px 0;color:var(--mut)}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;margin-bottom:10px;transition:border-color .2s}
+.ex.done{border-color:var(--mint)}
+.eh{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.box{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-weight:900;color:transparent;transition:.2s}
+.ex.done .box{background:var(--mint);border-color:var(--mint);color:#032}
+.nm{font-weight:700}.ex.done .nm{opacity:.55;text-decoration:line-through}
+.sr{color:var(--pink);font-weight:800;font-size:.88rem}
+.sets{display:flex;gap:8px;margin:10px 0 0 0;flex-wrap:wrap}
+.sets button{width:44px;height:44px;border-radius:14px;border:1.5px solid var(--line);background:none;color:var(--mut);font:inherit;font-weight:800;cursor:pointer;transition:.15s}
+.sets button.on{background:var(--grad);border-color:transparent;color:#fff;transform:scale(1.05)}
+.tip{color:var(--mut);font-size:.84rem;max-height:0;overflow:hidden;transition:max-height .3s}
+.ex.open .tip{max-height:100px;margin-top:4px}
+.more{color:var(--lilac);font-size:.76rem}
+.win{background:var(--grad);color:#fff;border-radius:20px;padding:14px 16px;margin-bottom:12px;font-weight:700}
+.water{display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 14px;margin:14px 0}
+.water button{border:0;background:none;font-size:1.4rem;cursor:pointer;filter:grayscale(1) opacity(.35);transition:.2s;padding:0}
+.water button.on{filter:none;transform:translateY(-2px)}
+.tips{display:grid;gap:10px;margin:18px 0 12px}
+.t{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px 16px}
+.t h3{font-size:1rem}.t p{color:var(--mut);font-size:.86rem}
+.note{border:1px dashed var(--pink);border-radius:18px;padding:14px 16px;font-size:.84rem;color:var(--mut)}
+.note b{color:var(--ink)}
+.reset{background:none;border:0;color:var(--mut);font:inherit;font-size:.8rem;text-decoration:underline;cursor:pointer;margin:14px auto;display:block}
+.bar{position:fixed;inset:auto 0 0 0;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--line);z-index:5}
+.bar>div{max-width:680px;margin:auto;display:flex;gap:6px;align-items:center}
+.clock{font-weight:900;font-size:1.25rem;min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+.bar button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;font-size:.85rem;border-radius:12px;padding:8px 2px;cursor:pointer}
+.bar button.go{background:var(--lilac);color:#fff;border-color:var(--lilac)}
+.bar button.au.on{border-color:var(--mint);color:var(--mint)}
+.bar.ring .clock{color:var(--pink);animation:bl .6s 3}
+@keyframes bl{50%{opacity:.3}}
+.cf{position:fixed;top:-20px;font-size:1.4rem;pointer-events:none;z-index:9;animation:fall 2.2s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.2}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><span></span><button class="ic" id="th" aria-label="تغییر تم">◐</button></div>
+<header class="hero">
+<svg viewBox="0 0 120 200" aria-label="ساعت شنی پیشرفت">
+<defs><clipPath id="cp"><path id="sh" d="M10 10H110C110 70 70 90 70 100C70 110 110 130 110 190H10C10 130 50 110 50 100C50 90 10 70 10 10Z"/></clipPath>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7aa8"/><stop offset="1" stop-color="#8b6cf5"/></linearGradient></defs>
+<use href="#sh" fill="var(--card)" stroke="var(--line)" stroke-width="3"/>
+<g clip-path="url(#cp)"><rect id="fill" x="0" y="190" width="120" height="0" fill="url(#g)" style="transition:all .9s cubic-bezier(.2,.8,.2,1)"/></g>
+<use href="#sh" fill="none" stroke="var(--pink)" stroke-width="3"/>
+</svg>
+<div><h1>الین، ساعت‌شنی‌ات داره پر می‌شه</h1>
+<p class="sub">باسن، شانه و کمرِ قوی؛ قدم‌به‌قدم</p>
+<p class="pct" id="pct"></p><p class="msg" id="mg"></p></div>
+</header>
+
+<div class="row">
+<div class="seg" id="lv"></div>
+<div class="seg" id="eq"></div>
+</div>
+<nav class="days" id="days"></nav>
+<main id="main"></main>
+<div class="water" id="wt"></div>
+
+<section class="tips">
+<div class="t"><h3>🍽️ غذا</h3><p>رژیم سخت نگیر. سه وعدهٔ کامل با پروتئین (تخم‌مرغ، مرغ، ماست، حبوبات)، میوه و سبزی. بدنِ در حال رشد برای عضله‌سازی به انرژی کافی نیاز داره.</p></div>
+<div class="t"><h3>😴 خواب</h3><p>۸ تا ۹ ساعت. عضله‌ها موقع خواب ساخته می‌شن، نه موقع تمرین.</p></div>
+<div class="t"><h3>📈 پیشرفت تدریجی</h3><p>هر ۲ هفته وزنه یا تکرار رو کمی بالا ببر. وقتی همهٔ ست‌های یه حرکت راحت شد، وقتشه سختش کنی.</p></div>
+<div class="t"><h3>🥊 موی‌تای</h3><p>باشگاهت فقط موی‌تای داره، پس بقیهٔ روزها خونه تمرین کن. موی‌تای پا، شانه و هسته رو قوی می‌کنه. اگه خیلی خسته بودی، تمرین سنگین باسن رو یه روز جابه‌جا کن.</p></div>
+<div class="t"><h3>🧍‍♀️ فرم درست</h3><p>کم و درست بهتر از زیاد و غلطه. اگه درد تیز حس کردی، همون حرکت رو متوقف کن.</p></div>
+</section>
+<p class="note"><b>یادآوری مهم:</b> ساعت‌شنی بودن بیشتر به ساختار استخوانی بستگی داره. تمرین می‌تونه باسن و شانه رو قوی‌تر و متناسب‌تر کنه، ولی شکل استخوان رو عوض نمی‌کنه و همین هم کاملاً طبیعیه. کمربند لاغری یا کورست کمر و کاهش شدید غذا ممنوعه و آسیب می‌زنه. چربی‌سوزیِ موضعی هم وجود نداره. قبل از شروع، با پزشک یا مربی مشورت کن.</p>
+<button class="reset" id="rs">شروع دوباره هفته</button>
+</div>
+
+<div class="bar" id="bar"><div>
+<span class="clock" id="clk">۰۰:۰۰</span>
+<button data-s="30">۳۰ث</button><button data-s="45">۴۵ث</button><button data-s="60">۶۰ث</button><button data-s="90">۹۰ث</button>
+<button class="au" id="au" title="با هر ست، تایمر خودکار شروع شود">خودکار</button>
+<button class="go" id="stop">توقف</button>
+</div></div>
+
+<script>
+/* [نام, ست مبتدی, ست متوسط, تکرار, نکته, جایگزین خانه] */
+var D=[
+{n:"شنبه",t:"باسن و پا",f:"ساختن باسن گرد و پاهای خوش‌فرم",w:1,e:[
+["هیپ‌ترست (پل باسن)",3,4,"۱۲–۱۵","پشتت رو به نیمکت یا زمین تکیه بده، باسن رو بالا ببر و ۲ ثانیه فشار بده.","پل باسن روی زمین"],
+["اسکات گابلت",3,4,"۱۰–۱۲","دمبل رو جلوی سینه نگه دار؛ زانوها هم‌راستای پنجه‌ها.","اسکات با کوله‌پشتی پر"],
+["لانج معکوس",2,3,"۱۰ هر پا","قدم بزرگ به عقب بردار؛ تنه صاف."],
+["ددلیفت رومانیایی",3,3,"۱۲","لگن رو عقب بده، کمر صاف؛ کششِ پشت ران رو حس کن.","ددلیفت با بطری‌های آب"],
+["کیک‌بک چهاردست‌وپا",2,3,"۱۵ هر پا","پا رو بالا بیار بدون اینکه کمرت گود بشه."]]},
+{n:"یکشنبه",t:"شانه و پشت",f:"شانه‌های گِردتر و کمرِ کشیده، برای کمر باریک‌تر دیده‌شدن",w:1,e:[
+["نشر جانب با دمبل سبک",3,4,"۱۲–۱۵","آرنج کمی خم، دست تا ارتفاع شانه؛ شانه‌ها بالا نره.","نشر جانب با بطری آب"],
+["پرس شانه",3,3,"۱۰","کنترل‌شده بالا ببر، بدون قوس زیاد کمر.","پرس شانه با بطری آب"],
+["زیربغل خم با دمبل",3,3,"۱۲","آرنج رو به سمت باسن بکش و تیغه‌ها رو به هم نزدیک کن.","زیربغل خم با کوله‌پشتی"],
+["فیس‌پول با کش",2,3,"۱۵","به حالت بدن و شانه‌های صاف کمک می‌کنه."],
+["لت پول‌داون",2,3,"۸–۱۰","آرنج‌ها رو به پایین بکش.","زیربغل با کش"]]},
+{n:"دوشنبه",t:"استراحت فعال",f:"ریکاوری با حرکت ملایم",e:[
+["پیاده‌روی سریع",1,1,"۳۰ دقیقه","در هوای آزاد؛ نفس‌هات منظم بمونه."],
+["کشش کل بدن",1,1,"۱۰ دقیقه","هر حالت ۳۰ ثانیه، بدون فشار."]]},
+{n:"سه‌شنبه",t:"باسن و ران",f:"تمرکز روی باسنِ جمع و پهلوهای متناسب",w:1,e:[
+["هیپ‌ترست سنگین‌تر",3,4,"۱۰–۱۲","وزنه رو روی لگن بذار؛ بالا که رفتی ۲ ثانیه نگه دار.","هیپ‌ترست تک‌پا"],
+["اسکات بلغاری",2,3,"۸–۱۰ هر پا","پای عقب روی نیمکت؛ تعادل رو حفظ کن.","اسکات بلغاری روی مبل"],
+["اسکات سومو",3,3,"۱۲","پاها باز، پنجه‌ها بیرون؛ داخل ران و باسن کار می‌کنن."],
+["ابداکشن خوابیده کنار",3,3,"۱۵ هر پا","برای بخش کناریِ باسن که منحنی می‌سازه."],
+["فایر هیدرنت",2,3,"۱۵ هر پا","لگن ثابت بمونه."]]},
+{n:"چهارشنبه",t:"کمر و هستهٔ مرکزی",f:"هستهٔ قوی و فرم بدن، نه فقط شکم",w:1,e:[
+["پلانک",3,3,"۳۰–۴۵ ثانیه","بدن مثل یک خط صاف؛ شکم سفت."],
+["پلانک جانبی",2,3,"۲۰–۳۰ ثانیه هر طرف","لگن رو بالا نگه دار."],
+["دد باگ",3,3,"۱۰ هر طرف","کمر روی زمین بچسبه."],
+["برد داگ",2,3,"۱۰ هر طرف","دست و پای مخالف رو بلند کن و ۲ ثانیه بمون."],
+["چرخش روسی",2,3,"۲۰","آروم و کنترل‌شده بچرخ."]]},
+{n:"پنجشنبه",t:"موی‌تای",f:"کلاس باشگاه؛ کاردیو و قدرت کل بدن، پا، شانه و هسته",e:[
+["کلاس موی‌تای",1,1,"۶۰–۹۰ دقیقه","گرم‌کردن کلاس رو جدی بگیر و اگه جایی درد داشتی به مربی بگو."],
+["کشش بعد از کلاس",1,1,"۱۰ دقیقه","ران، باسن و شانه رو آروم بکش."],
+["آب و پروتئین بعد از تمرین",1,1,"یک وعده","یه وعدهٔ غذایی یا میان‌وعدهٔ پروتئینی بخور تا ریکاوری بهتر بشه."]]},
+{n:"جمعه",t:"استراحت کامل",f:"بدن امروز داره قوی می‌شه",e:[
+["کشش یا یوگای سبک",1,1,"۱۵ دقیقه","اختیاریه، اما برای انعطاف عالیه."],
+["خواب کافی و آب",1,1,"امشب","زود بخواب تا هفته با انرژی شروع بشه."]]}];
+var WU=["چرخش مفصل‌ها (شانه، لگن، زانو) — ۱ دقیقه","ریسمان‌زنی یا جامپینگ‌جک سبک — ۲ دقیقه","اسکات وزن بدن آهسته — ۱۰ تکرار","گربه‌گاو برای کمر — ۱۰ تکرار"];
+var CD=["کشش جلو و پشت ران — ۳۰ ثانیه هر پا","کشش باسن (حالت ۴) — ۳۰ ثانیه هر طرف","نفس عمیق — ۱ دقیقه"];
+var MSG=["شروع کن؛ اولین تیک سخت‌ترینشه 💪","عالی پیش می‌ری!","نصف راه رو رفتی!","داری می‌درخشی ✨","تقریباً تمومه، آفرین الین!","هفته‌ات کامل شد! 🏆"];
+var P=function(n){return String(n).replace(/\d/g,function(d){return"۰۱۲۳۴۵۶۷۸۹"[d]})};
+var K="elin-plan-v2",S={lv:0,eq:1,day:0,au:1,done:{},water:{},th:""};
+try{var o=JSON.parse(localStorage.getItem(K)||"{}");for(var k in o)S[k]=o[k]}catch(e){}
+if(!S.m3){S.eq=1;S.m3=1}
+var td=(new Date().getDay()+1)%7;S.day=td;
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+function sets(i,j){var x=D[i].e[j];return S.lv?x[2]:x[1]}
+function ok(i,j){return(S.done[i+"-"+j]||0)>=sets(i,j)}
+function dc(i){return D[i].e.filter(function(_,j){return ok(i,j)}).length}
+function applyTheme(){var r=document.documentElement;S.th?r.setAttribute("data-theme",S.th):r.removeAttribute("data-theme")}
+function render(){
+ applyTheme();
+ var tot=0,dn=0,i;
+ for(i=0;i<7;i++){tot+=D[i].e.length;dn+=dc(i)}
+ var p=Math.round(dn/tot*100);
+ pct.textContent="پیشرفت هفته: "+P(p)+"٪ ("+P(dn)+" از "+P(tot)+" حرکت)";
+ mg.textContent=MSG[Math.min(5,Math.floor(p/20))];
+ var hh=180*dn/tot;fill.setAttribute("y",190-hh);fill.setAttribute("height",hh);
+ var sg=function(a,c,key){return a.map(function(l,q){return'<button class="'+(S[key]==q?"on":"")+'" data-'+c+'="'+q+'">'+l+'</button>'}).join("")};
+ lv.innerHTML=sg(["مبتدی","متوسط"],"l","lv");
+ eq.innerHTML=sg(["با دمبل و کش","بدون وسیله"],"q","eq");
+ days.innerHTML=D.map(function(d,i){return'<button class="day'+(S.day==i?" on":"")+(i==td?" today":"")+(dc(i)==d.e.length?" full":"")+'" data-d="'+i+'"><b>'+d.n+'</b><small>'+d.t+'</small></button>'}).join("");
+ var d=D[S.day],s=S.day;
+ var win=dc(s)==d.e.length?'<div class="win">امروز رو کامل کردی الین! 🎉 بدنت قوی‌تر شد؛ آب بخور و استراحت کن.</div>':"";
+ var wu=d.w?'<details><summary>🔥 گرم‌کردن (۵ دقیقه)</summary><ul>'+WU.map(function(x){return"<li>"+x+"</li>"}).join("")+"</ul></details>":"";
+ var cd=d.w?'<details><summary>🧘 سردکردن (۵ دقیقه)</summary><ul>'+CD.map(function(x){return"<li>"+x+"</li>"}).join("")+"</ul></details>":"";
+ main.innerHTML='<h2>'+d.t+'</h2><p class="focus">'+d.f+'</p>'+win+wu+d.e.map(function(x,j){
+  var n=sets(s,j),c=S.done[s+"-"+j]||0,name=(S.eq&&x[5])?x[5]:x[0],
+  r=(n>1?P(n)+" ست × ":"")+x[3],pills="";
+  if(n>1){for(var q=0;q<n;q++)pills+='<button class="'+(q<c?"on":"")+'" data-p="'+s+"-"+j+":"+q+'" aria-label="ست '+(q+1)+'">'+P(q+1)+'</button>';pills='<div class="sets">'+pills+'</div>'}
+  return'<div class="ex'+(ok(s,j)?" done":"")+'" data-k="'+s+"-"+j+'"><div class="eh" data-t="1"><div class="box" data-b="'+(n==1?1:0)+'">✓</div><div><div class="nm">'+name+'</div><div class="sr">'+r+'</div><div class="tip">'+x[4]+'</div><div class="more">نکتهٔ اجرا ▾</div></div></div>'+pills+'</div>'}).join("")+cd;
+ var w=S.water[s]||0;
+ wt.innerHTML='<b style="font-size:.9rem;margin-left:6px">💧 آب امروز</b>'+[1,2,3,4,5,6,7,8].map(function(q){return'<button class="'+(q<=w?"on":"")+'" data-w="'+q+'" aria-label="لیوان '+q+'">🥛</button>'}).join("");
+ au.className="au"+(S.au?" on":"");
+}
+function boom(){for(var i=0;i<22;i++){var e=document.createElement("span");e.className="cf";e.textContent=["✨","💖","🎉","⭐"][i%4];e.style.left=Math.random()*100+"vw";e.style.animationDelay=Math.random()*.5+"s";document.body.appendChild(e);setTimeout(function(x){x.remove()},3000,e)}}
+document.addEventListener("click",function(e){
+ var t=e.target,el;
+ if(el=t.closest("[data-p]")){
+  var a=el.dataset.p.split(":"),k=a[0],q=+a[1],cur=S.done[k]||0,pj=k.split("-"),wasDay=dc(+pj[0])==D[+pj[0]].e.length;
+  S.done[k]=(cur==q+1)?q:q+1;
+  save();render();
+  var nd=dc(+pj[0])==D[+pj[0]].e.length;
+  if(nd&&!wasDay)boom();
+  else if(S.au&&S.done[k]>cur&&S.done[k]<sets(+pj[0],+pj[1]))tm(60);
+  return}
+ if(el=t.closest("[data-b='1']")){var k2=el.closest(".ex").dataset.k,pp=k2.split("-"),was=dc(+pp[0])==D[+pp[0]].e.length;S.done[k2]=S.done[k2]?0:1;save();render();if(!was&&dc(+pp[0])==D[+pp[0]].e.length)boom();return}
+ if(el=t.closest("[data-t]")){el.parentNode.classList.toggle("open");return}
+ if(el=t.closest("[data-l]")){S.lv=+el.dataset.l;S.done={};save();render();return}
+ if(el=t.closest("[data-q]")){S.eq=+el.dataset.q;save();render();return}
+ if(el=t.closest("[data-d]")){S.day=+el.dataset.d;render();return}
+ if(el=t.closest("[data-w]")){var q2=+el.dataset.w;S.water[S.day]=(S.water[S.day]==q2)?q2-1:q2;save();render();return}
+ if(el=t.closest("[data-s]")){tm(+el.dataset.s)}
+});
+var iv,left=0;
+function show(){var m=Math.floor(left/60),s=left%60;clk.textContent=P(("0"+m).slice(-2))+":"+P(("0"+s).slice(-2))}
+function tm(s){clearInterval(iv);bar.classList.remove("ring");left=s;show();iv=setInterval(function(){left--;show();if(left<=0){clearInterval(iv);clk.textContent="برو!";bar.classList.add("ring");try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}},1000)}
+document.getElementById("stop").onclick=function(){clearInterval(iv);left=0;bar.classList.remove("ring");show()};
+au.onclick=function(){S.au=S.au?0:1;save();render()};
+th.onclick=function(){var dk=document.documentElement.getAttribute("data-theme")=="dark"||(!S.th&&matchMedia("(prefers-color-scheme:dark)").matches);S.th=dk?"light":"dark";save();render()};
+var rt;rs.onclick=function(){if(rs.dataset.c){S.done={};S.water={};save();rs.textContent="شروع دوباره هفته";delete rs.dataset.c;clearTimeout(rt);render()}else{rs.dataset.c=1;rs.textContent="مطمئنی؟ دوباره بزن تا همه پاک بشه";rt=setTimeout(function(){rs.textContent="شروع دوباره هفته";delete rs.dataset.c},3500)}};
+render();
+</script>
+</body>
+</html>
